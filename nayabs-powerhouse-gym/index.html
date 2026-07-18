@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nayab's Powerhouse Gym — Strength Is Earned</title>
+<meta name="description" content="Nayab's Powerhouse Gym — Strength & Conditioning, Powerlifting, Boxing and Recovery. Train where champions are forged.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #131110;
+    --bg-alt: #1b1815;
+    --iron: #221e1a;
+    --iron-light: #2a251f;
+    --forge: #ff6a33;
+    --forge-dim: #cc5327;
+    --ember: #ffb347;
+    --crimson: #b3122a;
+    --text: #f5efe6;
+    --text-muted: #a99f90;
+    --text-faint: #6f6a60;
+    --line: #35302a;
+    --line-bright: #453f36;
+    --radius: 2px;
+    --disp: 'Anton', sans-serif;
+    --body: 'Work Sans', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    font-weight:400;
+    line-height:1.6;
+    overflow-x:hidden;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255,106,51,0.08), transparent),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 3px);
+  }
+
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  button{font-family:inherit;cursor:pointer;}
+
+  ::selection{background:var(--forge);color:var(--bg);}
+
+  :focus-visible{
+    outline:2px solid var(--forge);
+    outline-offset:3px;
+  }
+
+  .wrap{
+    max-width:1200px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--forge);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:22px;height:1px;
+    background:var(--forge);
+    display:inline-block;
+  }
+
+  h1,h2,h3,h4{
+    font-family:var(--disp);
+    font-weight:400;
+    letter-spacing:0.01em;
+    text-transform:uppercase;
+    line-height:1.02;
+  }
+
+  .section-title{
+    font-size:clamp(34px,5vw,58px);
+    margin-bottom:20px;
+  }
+  .section-title .accent{color:var(--forge);}
+
+  .section-intro{
+    max-width:560px;
+    color:var(--text-muted);
+    font-size:16px;
+    margin-bottom:56px;
+  }
+
+  section{
+    position:relative;
+    padding:120px 0;
+    border-bottom:1px solid var(--line);
+  }
+
+  /* ============ LOAD BAR (signature element) ============ */
+  #loadbar{
+    position:fixed;
+    top:0; left:0;
+    width:100%;
+    height:4px;
+    background:var(--iron);
+    z-index:999;
+  }
+  #loadbar-fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,var(--crimson),var(--forge),var(--ember));
+    transition:width 0.08s linear;
+  }
+
+  /* ============ NAV ============ */
+  header{
+    position:fixed;
+    top:4px; left:0; right:0;
+    z-index:900;
+    padding:22px 0;
+    transition:all 0.35s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{
+    padding:14px 0;
+    background:rgba(19,17,16,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-family:var(--disp);
+    font-size:19px;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+  }
+  .logo-mark{
+    width:38px;height:38px;
+    border-radius:50%;
+    border:2px solid var(--forge);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--disp);
+    font-size:14px;
+    color:var(--forge);
+    flex-shrink:0;
+    position:relative;
+  }
+  .logo-mark::after{
+    content:'';
+    position:absolute;
+    inset:-6px;
+    border-radius:50%;
+    border:1px solid var(--line-bright);
+  }
+  .logo small{
+    display:block;
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:0.2em;
+    color:var(--text-faint);
+    margin-top:2px;
+    text-transform:uppercase;
+  }
+  .nav-links{
+    display:flex;
+    gap:38px;
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+  }
+  .nav-links a{
+    position:relative;
+    padding:4px 0;
+    color:var(--text-muted);
+    transition:color 0.25s;
+  }
+  .nav-links a::after{
+    content:'';
+    position:absolute;
+    left:0;bottom:0;
+    width:0%;height:1px;
+    background:var(--forge);
+    transition:width 0.25s;
+  }
+  .nav-links a:hover{color:var(--text);}
+  .nav-links a:hover::after{width:100%;}
+
+  .btn{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    padding:14px 28px;
+    border-radius:var(--radius);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    transition:all 0.25s ease;
+    border:1px solid transparent;
+    white-space:nowrap;
+  }
+  .btn-solid{
+    background:var(--forge);
+    color:#161210;
+    font-weight:600;
+  }
+  .btn-solid:hover{
+    background:var(--ember);
+    transform:translateY(-2px);
+    box-shadow:0 10px 30px -8px rgba(255,106,51,0.5);
+  }
+  .btn-outline{
+    border-color:var(--line-bright);
+    color:var(--text);
+  }
+  .btn-outline:hover{
+    border-color:var(--forge);
+    color:var(--forge);
+  }
+
+  .nav-cta{display:flex;align-items:center;gap:22px;}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:6px;}
+  .burger span{width:24px;height:2px;background:var(--text);display:block;}
+
+  /* ============ HERO ============ */
+  #hero{
+    padding-top:220px;
+    padding-bottom:0;
+    border-bottom:none;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    position:relative;
+  }
+  .hero-bg-plate{
+    position:absolute;
+    top:50%; right:-8%;
+    transform:translateY(-50%);
+    width:640px;height:640px;
+    border-radius:50%;
+    border:1px solid var(--line);
+    z-index:0;
+    opacity:0.5;
+  }
+  .hero-bg-plate::before{
+    content:'';
+    position:absolute;
+    inset:60px;
+    border-radius:50%;
+    border:1px solid var(--line);
+  }
+  .hero-bg-plate::after{
+    content:'';
+    position:absolute;
+    inset:140px;
+    border-radius:50%;
+    border:1px dashed var(--line-bright);
+  }
+  .hero-inner{position:relative;z-index:2;}
+  .hero-title{
+    font-size:clamp(52px,9vw,124px);
+    max-width:980px;
+  }
+  .hero-title .line{display:block;overflow:hidden;}
+  .hero-title .line span{
+    display:block;
+    transform:translateY(110%);
+    animation:riseUp 0.9s cubic-bezier(.2,.9,.2,1) forwards;
+  }
+  .hero-title .line:nth-child(1) span{animation-delay:0.05s;}
+  .hero-title .line:nth-child(2) span{animation-delay:0.18s;color:var(--forge);}
+  .hero-title .line:nth-child(3) span{animation-delay:0.31s;}
+  @keyframes riseUp{to{transform:translateY(0);}}
+
+  .hero-sub{
+    max-width:480px;
+    color:var(--text-muted);
+    font-size:17px;
+    margin:28px 0 40px;
+    opacity:0;
+    animation:fadeUp 0.8s ease forwards;
+    animation-delay:0.6s;
+  }
+  .hero-ctas{
+    display:flex;gap:18px;align-items:center;flex-wrap:wrap;
+    opacity:0;
+    animation:fadeUp 0.8s ease forwards;
+    animation-delay:0.75s;
+  }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+  .stat-strip{
+    margin-top:110px;
+    border-top:1px solid var(--line);
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    position:relative;
+    z-index:2;
+  }
+  .stat{
+    padding:28px 32px;
+    border-right:1px solid var(--line);
+  }
+  .stat:last-child{border-right:none;}
+  .stat .num{
+    font-family:var(--mono);
+    font-size:clamp(26px,3vw,38px);
+    font-weight:700;
+    color:var(--forge);
+    display:flex;
+    align-items:baseline;
+    gap:2px;
+  }
+  .stat .label{
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+    margin-top:6px;
+  }
+
+  /* ============ REVEAL ============ */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease, transform 0.7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ============ ABOUT ============ */
+  #about .wrap{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:80px;
+    align-items:center;
+  }
+  .founder-frame{
+    position:relative;
+    aspect-ratio:4/5;
+    border:1px solid var(--line-bright);
+    background:
+      radial-gradient(circle at 30% 20%, rgba(255,106,51,0.15), transparent 55%),
+      linear-gradient(160deg, var(--iron), var(--bg-alt));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .founder-frame .monogram{
+    font-family:var(--disp);
+    font-size:180px;
+    color:transparent;
+    -webkit-text-stroke:1.5px var(--line-bright);
+    line-height:1;
+  }
+  .founder-frame .ring{
+    position:absolute;
+    width:210px;height:210px;
+    border-radius:50%;
+    border:2px solid var(--forge);
+    opacity:0.7;
+    animation:spin 26s linear infinite;
+  }
+  .founder-frame .ring::before,.founder-frame .ring::after{
+    content:'';
+    position:absolute;
+    width:10px;height:10px;
+    background:var(--forge);
+    border-radius:50%;
+    top:-5px;left:calc(50% - 5px);
+  }
+  .founder-frame .ring::after{top:auto;bottom:-5px;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .founder-tag{
+    position:absolute;
+    bottom:22px;left:22px;
+    background:var(--bg);
+    border:1px solid var(--line-bright);
+    padding:12px 16px;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+  }
+  .founder-tag b{color:var(--forge);display:block;font-family:var(--body);font-size:14px;text-transform:none;letter-spacing:0;margin-bottom:2px;font-weight:600;}
+
+  .about-copy p{
+    color:var(--text-muted);
+    margin-bottom:20px;
+    font-size:16px;
+    max-width:540px;
+  }
+  .about-copy p strong{color:var(--text);font-weight:600;}
+  .pillars{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:24px;
+    margin-top:36px;
+  }
+  .pillar{
+    border-top:1px solid var(--line-bright);
+    padding-top:14px;
+  }
+  .pillar .n{font-family:var(--mono);color:var(--forge);font-size:12px;}
+  .pillar h4{font-size:16px;text-transform:none;font-family:var(--body);font-weight:600;margin:6px 0 6px;}
+  .pillar p{font-size:14px;color:var(--text-muted);margin:0;}
+
+  /* ============ PROGRAMS ============ */
+  .program-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .program-card{
+    background:var(--bg);
+    padding:44px 34px;
+    transition:background 0.3s ease;
+    position:relative;
+  }
+  .program-card:hover{background:var(--iron);}
+  .program-card .icon{
+    width:46px;height:46px;
+    margin-bottom:26px;
+    color:var(--forge);
+  }
+  .program-card h3{
+    font-size:22px;
+    margin-bottom:12px;
+  }
+  .program-card p{
+    color:var(--text-muted);
+    font-size:14.5px;
+    margin-bottom:20px;
+  }
+  .program-card .meta{
+    display:flex;
+    gap:16px;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+    border-top:1px solid var(--line);
+    padding-top:16px;
+  }
+  .program-card .meta span{color:var(--forge);}
+
+  /* ============ TRAINERS ============ */
+  .trainer-row{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:28px;
+  }
+  .trainer-card{
+    border:1px solid var(--line);
+    background:var(--bg-alt);
+    transition:transform 0.3s ease, border-color 0.3s ease;
+  }
+  .trainer-card:hover{transform:translateY(-6px);border-color:var(--line-bright);}
+  .trainer-photo{
+    aspect-ratio:3/4;
+    background:
+      linear-gradient(200deg, var(--iron-light), var(--iron) 60%);
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .trainer-photo .initials{
+    font-family:var(--disp);
+    font-size:64px;
+    color:var(--line-bright);
+  }
+  .trainer-photo::after{
+    content:'';
+    position:absolute;
+    left:0;right:0;bottom:0;
+    height:40%;
+    background:linear-gradient(0deg, rgba(255,106,51,0.14), transparent);
+  }
+  .trainer-info{padding:20px 22px 24px;}
+  .trainer-info h4{
+    font-family:var(--body);
+    font-size:17px;
+    font-weight:600;
+    text-transform:none;
+    margin-bottom:3px;
+  }
+  .trainer-info .role{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--forge);
+    margin-bottom:10px;
+  }
+  .trainer-info p{font-size:13.5px;color:var(--text-muted);}
+
+  /* ============ PRICING ============ */
+  .plate-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+    align-items:end;
+  }
+  .plate-card{
+    border:1px solid var(--line-bright);
+    background:var(--bg-alt);
+    padding:40px 32px;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+  }
+  .plate-card.featured{
+    border-color:var(--forge);
+    background:linear-gradient(180deg, rgba(255,106,51,0.08), var(--bg-alt) 30%);
+  }
+  .plate-badge{
+    position:absolute;
+    top:-13px;right:32px;
+    background:var(--forge);
+    color:#161210;
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    padding:5px 12px;
+    font-weight:700;
+  }
+  .plate-visual{
+    width:64px;height:64px;
+    border-radius:50%;
+    border:6px solid var(--line-bright);
+    margin-bottom:24px;
+    position:relative;
+  }
+  .plate-card.tier-silver .plate-visual{width:78px;height:78px;border-width:8px;border-color:#8a8580;}
+  .plate-card.tier-gold .plate-visual{width:92px;height:92px;border-width:10px;border-color:var(--forge);}
+  .plate-card.tier-bronze .plate-visual{border-color:#7a5a3a;}
+
+  .plate-tier-name{
+    font-size:26px;
+    margin-bottom:6px;
+  }
+  .plate-weight{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+    margin-bottom:24px;
+  }
+  .plate-price{
+    font-family:var(--mono);
+    font-size:42px;
+    font-weight:700;
+    color:var(--text);
+    margin-bottom:2px;
+  }
+  .plate-price span{font-size:14px;color:var(--text-muted);font-weight:400;}
+  .plate-cycle{
+    font-size:13px;
+    color:var(--text-faint);
+    margin-bottom:28px;
+  }
+  .plate-features{
+    margin-bottom:32px;
+    flex-grow:1;
+  }
+  .plate-features li{
+    font-size:14px;
+    color:var(--text-muted);
+    padding:10px 0;
+    border-top:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .plate-features li svg{flex-shrink:0;color:var(--forge);}
+  .plate-card .btn{justify-content:center;width:100%;}
+
+  /* ============ TESTIMONIALS ============ */
+  #testimonials{background:var(--bg-alt);}
+  .testi-wrap{
+    position:relative;
+    max-width:760px;
+    margin:0 auto;
+    text-align:center;
+  }
+  .testi-slide{
+    display:none;
+  }
+  .testi-slide.active{display:block;animation:fadeUp 0.6s ease;}
+  .testi-quote{
+    font-family:var(--disp);
+    font-size:clamp(22px,3vw,32px);
+    text-transform:none;
+    line-height:1.3;
+    margin-bottom:32px;
+    letter-spacing:0;
+  }
+  .testi-quote::before{content:'“';color:var(--forge);}
+  .testi-quote::after{content:'”';color:var(--forge);}
+  .testi-name{font-weight:600;font-size:15px;}
+  .testi-role{font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--forge);margin-top:4px;}
+  .testi-controls{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    margin-top:44px;
+  }
+  .testi-dot{
+    width:8px;height:8px;
+    border-radius:50%;
+    background:var(--line-bright);
+    border:none;
+    padding:0;
+    cursor:pointer;
+    transition:background 0.25s;
+  }
+  .testi-dot.active{background:var(--forge);width:22px;border-radius:4px;}
+
+  /* ============ GALLERY ============ */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    grid-template-rows:repeat(2,180px);
+    gap:10px;
+  }
+  .gallery-tile{
+    position:relative;
+    overflow:hidden;
+    border:1px solid var(--line);
+    background:linear-gradient(155deg,var(--iron-light),var(--bg-alt));
+    display:flex;
+    align-items:flex-end;
+    padding:18px;
+  }
+  .gallery-tile:nth-child(1){grid-column:span 2;grid-row:span 2;}
+  .gallery-tile:nth-child(4){grid-column:span 2;}
+  .gallery-tile::before{
+    content:'';
+    position:absolute;inset:0;
+    background:radial-gradient(circle at 70% 20%, rgba(255,106,51,0.16), transparent 60%);
+    opacity:0;
+    transition:opacity 0.3s;
+  }
+  .gallery-tile:hover::before{opacity:1;}
+  .gallery-tile span{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    position:relative;
+    z-index:1;
+    border-top:1px solid var(--line-bright);
+    padding-top:10px;
+    width:100%;
+  }
+
+  /* ============ FAQ ============ */
+  .faq-list{max-width:760px;}
+  .faq-item{
+    border-top:1px solid var(--line);
+  }
+  .faq-item:last-child{border-bottom:1px solid var(--line);}
+  .faq-q{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:24px 4px;
+    background:none;
+    border:none;
+    color:var(--text);
+    width:100%;
+    text-align:left;
+    font-size:17px;
+    font-weight:500;
+  }
+  .faq-q .plus{
+    font-family:var(--mono);
+    color:var(--forge);
+    font-size:20px;
+    transition:transform 0.3s;
+    flex-shrink:0;
+    margin-left:20px;
+  }
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 0.35s ease;
+  }
+  .faq-a p{
+    padding:0 4px 24px;
+    color:var(--text-muted);
+    font-size:14.5px;
+    max-width:600px;
+  }
+
+  /* ============ CONTACT ============ */
+  #contact .wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:80px;
+  }
+  .info-block{margin-bottom:32px;}
+  .info-block .label{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--forge);
+    margin-bottom:8px;
+  }
+  .info-block .val{font-size:18px;}
+  .info-block .val small{display:block;color:var(--text-muted);font-size:14px;font-weight:400;margin-top:2px;}
+
+  .social-row{display:flex;gap:14px;margin-top:8px;}
+  .social-row a{
+    width:40px;height:40px;
+    border:1px solid var(--line-bright);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    transition:all 0.25s;
+  }
+  .social-row a:hover{border-color:var(--forge);color:var(--forge);transform:translateY(-3px);}
+
+  .form-group{margin-bottom:22px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  label{
+    display:block;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+    margin-bottom:8px;
+  }
+  input,select,textarea{
+    width:100%;
+    background:var(--bg-alt);
+    border:1px solid var(--line-bright);
+    color:var(--text);
+    padding:14px 16px;
+    font-family:var(--body);
+    font-size:14.5px;
+    border-radius:var(--radius);
+    transition:border-color 0.25s;
+  }
+  input:focus,select:focus,textarea:focus{border-color:var(--forge);outline:none;}
+  textarea{resize:vertical;min-height:110px;}
+  .form-msg{
+    margin-top:16px;
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--forge);
+    display:none;
+  }
+  .form-msg.show{display:block;}
+
+  /* ============ FOOTER ============ */
+  footer{
+    padding:70px 0 30px;
+  }
+  .footer-top{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr 1fr;
+    gap:50px;
+    padding-bottom:50px;
+    border-bottom:1px solid var(--line);
+  }
+  .footer-top p{color:var(--text-muted);font-size:14px;margin-top:16px;max-width:280px;}
+  .footer-col h5{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--forge);
+    margin-bottom:18px;
+  }
+  .footer-col a{
+    display:block;
+    color:var(--text-muted);
+    font-size:14px;
+    margin-bottom:12px;
+    transition:color 0.2s;
+  }
+  .footer-col a:hover{color:var(--text);}
+  .footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-top:26px;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--text-faint);
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:980px){
+    .nav-links{display:none;}
+    .burger{display:flex;}
+    #about .wrap{grid-template-columns:1fr;}
+    .program-grid{grid-template-columns:repeat(2,1fr);}
+    .trainer-row{grid-template-columns:repeat(2,1fr);}
+    .plate-grid{grid-template-columns:1fr;max-width:420px;margin:0 auto;}
+    .stat-strip{grid-template-columns:repeat(2,1fr);}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,160px);}
+    .gallery-tile:nth-child(1){grid-column:span 2;grid-row:span 1;}
+    #contact .wrap{grid-template-columns:1fr;gap:50px;}
+    .footer-top{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 20px;}
+    section{padding:80px 0;}
+    .program-grid{grid-template-columns:1fr;}
+    .trainer-row{grid-template-columns:1fr;}
+    .stat-strip{grid-template-columns:1fr 1fr;}
+    .form-row{grid-template-columns:1fr;}
+    .footer-top{grid-template-columns:1fr;gap:34px;}
+    .hero-bg-plate{display:none;}
+    .footer-bottom{flex-direction:column;gap:10px;align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<div id="loadbar"><div id="loadbar-fill"></div></div>
+
+<header id="siteHeader">
+  <div class="wrap">
+    <nav>
+      <a href="#hero" class="logo">
+        <span class="logo-mark">NP</span>
+        <span>Nayab's<br><small>Powerhouse Gym</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#programs">Programs</a>
+        <a href="#trainers">Trainers</a>
+        <a href="#pricing">Membership</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-cta">
+        <a href="#contact" class="btn btn-solid">Join Now</a>
+        <button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div id="mobileMenu" style="position:fixed;inset:0;background:var(--bg);z-index:1000;display:none;flex-direction:column;padding:100px 32px 40px;">
+  <a href="#about" class="mm-link">About</a>
+  <a href="#programs" class="mm-link">Programs</a>
+  <a href="#trainers" class="mm-link">Trainers</a>
+  <a href="#pricing" class="mm-link">Membership</a>
+  <a href="#gallery" class="mm-link">Gallery</a>
+  <a href="#contact" class="mm-link">Contact</a>
+  <button id="closeMenu" style="position:absolute;top:26px;right:26px;background:none;border:none;color:var(--text);font-size:28px;">&times;</button>
+</div>
+
+<!-- ============ HERO ============ -->
+<section id="hero">
+  <div class="hero-bg-plate"></div>
+  <div class="wrap hero-inner">
+    <div class="eyebrow">Est. 2015 &nbsp;/&nbsp; Model Town</div>
+    <h1 class="hero-title">
+      <span class="line"><span>Strength Is</span></span>
+      <span class="line"><span>Earned. Not</span></span>
+      <span class="line"><span>Given.</span></span>
+    </h1>
+    <p class="hero-sub">Nayab's Powerhouse Gym is where lifters, fighters and everyday athletes come to put in the work. No shortcuts, no gimmicks — just a proven system, real coaching, and a floor built for effort.</p>
+    <div class="hero-ctas">
+      <a href="#pricing" class="btn btn-solid">Start Training →</a>
+      <a href="#programs" class="btn btn-outline">View Programs</a>
+    </div>
+
+    <div class="stat-strip">
+      <div class="stat"><div class="num"><span class="counter" data-target="1200">0</span>+</div><div class="label">Members Trained</div></div>
+      <div class="stat"><div class="num"><span class="counter" data-target="9">0</span></div><div class="label">Years Running</div></div>
+      <div class="stat"><div class="num"><span class="counter" data-target="14">0</span></div><div class="label">Certified Coaches</div></div>
+      <div class="stat"><div class="num"><span class="counter" data-target="6">0</span></div><div class="label">Programs Offered</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap">
+    <div class="founder-frame reveal">
+      <div class="monogram">N</div>
+      <div class="ring"></div>
+      <div class="founder-tag"><b>Nayab</b>Founder & Head Coach</div>
+    </div>
+    <div class="about-copy reveal">
+      <div class="eyebrow">Our Story</div>
+      <h2 class="section-title">Built on the floor,<br>not in a <span class="accent">boardroom.</span></h2>
+      <p>Nayab's Powerhouse Gym started with one barbell, one back room, and a simple belief: <strong>training should build people up, not intimidate them.</strong> What began as small group sessions has grown into a full-scale strength facility — but the philosophy hasn't moved an inch.</p>
+      <p>Every program here is coached, not just prescribed. Our team tracks your numbers, checks your form, and adjusts the plan as you get stronger — because a gym membership should come with a coach, not just a key fob.</p>
+      <div class="pillars">
+        <div class="pillar"><div class="n">01</div><h4>Coached, always</h4><p>Every session is supervised by a certified trainer — never just a rack and a hope.</p></div>
+        <div class="pillar"><div class="n">02</div><h4>Progress you can track</h4><p>Logged lifts, measured recovery, and monthly check-ins on your numbers.</p></div>
+        <div class="pillar"><div class="n">03</div><h4>Community over ego</h4><p>Beginners and competitive lifters share the same floor, and the same respect.</p></div>
+        <div class="pillar"><div class="n">04</div><h4>Equipment that works</h4><p>Competition-grade platforms, plates, and rigs — maintained, not just installed.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROGRAMS ============ -->
+<section id="programs">
+  <div class="wrap">
+    <div class="eyebrow reveal">What We Train</div>
+    <h2 class="section-title reveal">Programs built for<br>where you're headed.</h2>
+    <p class="section-intro reveal">Pick a lane or combine a few — every program is scaled to your level from week one.</p>
+
+    <div class="program-grid reveal">
+      <div class="program-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12h2m2-5v10m2-8v6m10-6v6m2-8v10m2-5h2M8 12h8"/></svg>
+        <h3>Powerlifting</h3>
+        <p>Squat, bench, and deadlift programming built around competition prep or pure strength gain.</p>
+        <div class="meta">4x/WEEK &nbsp;·&nbsp; <span>ALL LEVELS</span></div>
+      </div>
+      <div class="program-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <h3>HIIT Circuits</h3>
+        <p>High-output interval training designed to torch fat and build conditioning fast.</p>
+        <div class="meta">45 MIN &nbsp;·&nbsp; <span>GROUP</span></div>
+      </div>
+      <div class="program-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 12a5 5 0 0110 0v2a5 5 0 01-10 0v-2z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
+        <h3>Boxing & Combat</h3>
+        <p>Pad work, bag rounds, and footwork drills coached by fighters, for anyone.</p>
+        <div class="meta">3x/WEEK &nbsp;·&nbsp; <span>ALL LEVELS</span></div>
+      </div>
+      <div class="program-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20l6-14 6 14M8 15h4"/><path d="M16 6l4-2v14l-4 2"/></svg>
+        <h3>Strength & Conditioning</h3>
+        <p>General-population strength training — the foundation program for new members.</p>
+        <div class="meta">3x/WEEK &nbsp;·&nbsp; <span>BEGINNER</span></div>
+      </div>
+      <div class="program-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg>
+        <h3>Mobility & Recovery</h3>
+        <p>Guided stretching, soft-tissue work, and breathwork to keep you training pain-free.</p>
+        <div class="meta">2x/WEEK &nbsp;·&nbsp; <span>ALL LEVELS</span></div>
+      </div>
+      <div class="program-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><path d="M2 21c0-4 2.5-6 5-6s5 2 5 6M12 21c0-4 2.5-6 5-6s5 2 5 6"/></svg>
+        <h3>Group Classes</h3>
+        <p>High-energy, coach-led sessions — the fastest way to make the gym feel like a team.</p>
+        <div class="meta">DAILY &nbsp;·&nbsp; <span>ALL LEVELS</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRAINERS ============ -->
+<section id="trainers">
+  <div class="wrap">
+    <div class="eyebrow reveal">The Coaching Staff</div>
+    <h2 class="section-title reveal">Coached by people<br>who still train.</h2>
+    <p class="section-intro reveal">Every coach at Powerhouse competes or trains at the level they teach.</p>
+
+    <div class="trainer-row reveal">
+      <div class="trainer-card">
+        <div class="trainer-photo"><span class="initials">N</span></div>
+        <div class="trainer-info"><h4>Nayab</h4><div class="role">Founder / Head Coach</div><p>Powerlifting & program design, 9+ years coaching.</p></div>
+      </div>
+      <div class="trainer-card">
+        <div class="trainer-photo"><span class="initials">AR</span></div>
+        <div class="trainer-info"><h4>Ahmed Raza</h4><div class="role">Strength Coach</div><p>Specializes in beginner strength foundations.</p></div>
+      </div>
+      <div class="trainer-card">
+        <div class="trainer-photo"><span class="initials">SK</span></div>
+        <div class="trainer-info"><h4>Sara Khan</h4><div class="role">Boxing Coach</div><p>Former amateur boxer, 6 years coaching combat.</p></div>
+      </div>
+      <div class="trainer-card">
+        <div class="trainer-photo"><span class="initials">HB</span></div>
+        <div class="trainer-info"><h4>Hamza Bilal</h4><div class="role">Conditioning Coach</div><p>HIIT and metabolic conditioning specialist.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="eyebrow reveal">Membership</div>
+    <h2 class="section-title reveal">Load the bar that<br>fits your goals.</h2>
+    <p class="section-intro reveal">No lock-in contracts. Upgrade, downgrade, or pause anytime.</p>
+
+    <div class="plate-grid reveal">
+      <div class="plate-card tier-bronze">
+        <div class="plate-visual"></div>
+        <div class="plate-tier-name">Bronze</div>
+        <div class="plate-weight">Self-Guided Access</div>
+        <div class="plate-price">$39<span>/mo</span></div>
+        <div class="plate-cycle">Billed monthly, cancel anytime</div>
+        <ul class="plate-features">
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Full gym floor access</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Locker room access</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>1 group class / week</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Choose Bronze</a>
+      </div>
+      <div class="plate-card tier-gold featured">
+        <div class="plate-badge">Most Loaded</div>
+        <div class="plate-visual"></div>
+        <div class="plate-tier-name">Gold</div>
+        <div class="plate-weight">Full Coaching Access</div>
+        <div class="plate-price">$79<span>/mo</span></div>
+        <div class="plate-cycle">Billed monthly, cancel anytime</div>
+        <ul class="plate-features">
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Everything in Bronze</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Unlimited group classes</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Monthly progress check-in</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Program design included</li>
+        </ul>
+        <a href="#contact" class="btn btn-solid">Choose Gold</a>
+      </div>
+      <div class="plate-card tier-silver">
+        <div class="plate-visual"></div>
+        <div class="plate-tier-name">Silver</div>
+        <div class="plate-weight">Guided + Classes</div>
+        <div class="plate-price">$59<span>/mo</span></div>
+        <div class="plate-cycle">Billed monthly, cancel anytime</div>
+        <ul class="plate-features">
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Everything in Bronze</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>4 group classes / week</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Quarterly check-in</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Choose Silver</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section id="testimonials">
+  <div class="wrap testi-wrap">
+    <div class="eyebrow" style="justify-content:center;">Member Results</div>
+    <div class="testi-slide active">
+      <p class="testi-quote">I walked in barely able to squat the bar. Fourteen months later I pulled a 300lb deadlift. The coaching here is the difference.</p>
+      <div class="testi-name">Bilal Ahmed</div>
+      <div class="testi-role">Member since 2023</div>
+    </div>
+    <div class="testi-slide">
+      <p class="testi-quote">Every other gym I've joined, you're on your own. At Powerhouse someone actually watches your form and fixes it.</p>
+      <div class="testi-name">Fatima Noor</div>
+      <div class="testi-role">Member since 2022</div>
+    </div>
+    <div class="testi-slide">
+      <p class="testi-quote">The boxing program rebuilt my conditioning from scratch. Coach Sara doesn't let you fake a round.</p>
+      <div class="testi-name">Usman Tariq</div>
+      <div class="testi-role">Member since 2024</div>
+    </div>
+    <div class="testi-controls">
+      <button class="testi-dot active" data-i="0"></button>
+      <button class="testi-dot" data-i="1"></button>
+      <button class="testi-dot" data-i="2"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="eyebrow reveal">Inside The Gym</div>
+    <h2 class="section-title reveal">The floor speaks<br>for itself.</h2>
+    <div class="gallery-grid reveal">
+      <div class="gallery-tile"><span>Free Weights Zone</span></div>
+      <div class="gallery-tile"><span>Powerlifting Platforms</span></div>
+      <div class="gallery-tile"><span>Boxing Ring</span></div>
+      <div class="gallery-tile"><span>Recovery Lounge</span></div>
+      <div class="gallery-tile"><span>Group Class Studio</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="eyebrow reveal">Questions</div>
+    <h2 class="section-title reveal">Before you walk in.</h2>
+    <div class="faq-list reveal">
+      <div class="faq-item open">
+        <button class="faq-q">Do I need experience to join? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Not at all. Most new members start on our Strength & Conditioning program, which assumes zero lifting background and builds from there.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can I freeze or cancel my membership? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Yes — every plan is month-to-month with no lock-in contract. You can pause or cancel anytime from your account.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Is personal training included? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Gold members get program design and monthly check-ins included. 1-on-1 personal training sessions can be added to any plan.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What are your opening hours? <span class="plus">+</span></button>
+        <div class="faq-a"><p>We're open Monday–Saturday, 5:00 AM – 11:00 PM, and Sunday 7:00 AM – 9:00 PM.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Get In Touch</div>
+      <h2 class="section-title">Come put in<br>the work.</h2>
+      <p class="section-intro" style="margin-bottom:40px;">Book a free floor tour and your first coached session, on us.</p>
+
+      <div class="info-block"><div class="label">Address</div><div class="val">Powerhouse Fitness Complex<br><small>Model Town, Punjab</small></div></div>
+      <div class="info-block"><div class="label">Phone</div><div class="val">+92 300 000 0000</div></div>
+      <div class="info-block"><div class="label">Hours</div><div class="val">Mon–Sat: 5AM – 11PM<br><small>Sunday: 7AM – 9PM</small></div></div>
+      <div class="info-block">
+        <div class="label">Follow</div>
+        <div class="social-row">
+          <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <form id="contactForm" class="reveal">
+      <div class="form-row">
+        <div class="form-group"><label for="fname">Full Name</label><input id="fname" type="text" required placeholder="Your name"></div>
+        <div class="form-group"><label for="fphone">Phone</label><input id="fphone" type="tel" required placeholder="+92 3XX XXXXXXX"></div>
+      </div>
+      <div class="form-group"><label for="femail">Email</label><input id="femail" type="email" required placeholder="you@email.com"></div>
+      <div class="form-group">
+        <label for="fprogram">Interested Program</label>
+        <select id="fprogram">
+          <option>Powerlifting</option>
+          <option>HIIT Circuits</option>
+          <option>Boxing & Combat</option>
+          <option>Strength & Conditioning</option>
+          <option>Mobility & Recovery</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+      <div class="form-group"><label for="fmsg">Message</label><textarea id="fmsg" placeholder="Tell us about your goals..."></textarea></div>
+      <button type="submit" class="btn btn-solid">Book Free Tour →</button>
+      <div class="form-msg" id="formMsg">✓ Thanks — we've received your request and will call you within 24 hours.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="logo"><span class="logo-mark">NP</span><span>Nayab's<br><small>Powerhouse Gym</small></span></div>
+        <p>A strength and conditioning facility built on real coaching, honest programming, and a floor that respects the work.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <a href="#about">About</a>
+        <a href="#programs">Programs</a>
+        <a href="#trainers">Trainers</a>
+        <a href="#pricing">Membership</a>
+      </div>
+      <div class="footer-col">
+        <h5>Support</h5>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <a href="#gallery">Gallery</a>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Nayab's Powerhouse Gym. All rights reserved.</span>
+      <span>Model Town, Punjab</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Load bar tied to scroll
+  const loadFill = document.getElementById('loadbar-fill');
+  function updateLoadbar(){
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    loadFill.style.width = scrolled + '%';
+  }
+  document.addEventListener('scroll', updateLoadbar);
+
+  // Header scroll state
+  const header = document.getElementById('siteHeader');
+  function updateHeader(){
+    if(window.scrollY > 40) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  }
+  document.addEventListener('scroll', updateHeader);
+  updateHeader();
+
+  // Mobile menu
+  const burger = document.getElementById('burgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const closeMenu = document.getElementById('closeMenu');
+  document.querySelectorAll('.mm-link').forEach(l=>{
+    l.style.fontFamily = "var(--disp)";
+    l.style.fontSize = "32px";
+    l.style.textTransform = "uppercase";
+    l.style.padding = "16px 0";
+    l.style.borderBottom = "1px solid var(--line)";
+  });
+  burger.addEventListener('click', ()=>{
+    mobileMenu.style.display = 'flex';
+    burger.setAttribute('aria-expanded','true');
+  });
+  closeMenu.addEventListener('click', ()=>{
+    mobileMenu.style.display = 'none';
+    burger.setAttribute('aria-expanded','false');
+  });
+  document.querySelectorAll('.mm-link').forEach(l=>l.addEventListener('click', ()=>{mobileMenu.style.display='none';}));
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+
+  // Animated counters
+  const counters = document.querySelectorAll('.counter');
+  let countersStarted = false;
+  function animateCounters(){
+    if(countersStarted) return;
+    countersStarted = true;
+    counters.forEach(c=>{
+      const target = parseInt(c.dataset.target,10);
+      const duration = 1400;
+      const start = performance.now();
+      function tick(now){
+        const p = Math.min((now-start)/duration, 1);
+        const eased = 1 - Math.pow(1-p, 3);
+        c.textContent = Math.floor(eased*target);
+        if(p<1) requestAnimationFrame(tick);
+        else c.textContent = target;
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+  const heroStats = document.querySelector('.stat-strip');
+  const statsIo = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) animateCounters(); });
+  }, {threshold:0.3});
+  if(heroStats) statsIo.observe(heroStats);
+
+  // Testimonials slider
+  const slides = document.querySelectorAll('.testi-slide');
+  const dots = document.querySelectorAll('.testi-dot');
+  let testiIndex = 0;
+  function showTesti(i){
+    slides.forEach(s=>s.classList.remove('active'));
+    dots.forEach(d=>d.classList.remove('active'));
+    slides[i].classList.add('active');
+    dots[i].classList.add('active');
+    testiIndex = i;
+  }
+  dots.forEach(d=>d.addEventListener('click', ()=>showTesti(parseInt(d.dataset.i,10))));
+  setInterval(()=>{ showTesti((testiIndex+1)%slides.length); }, 6000);
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    if(item.classList.contains('open')) a.style.maxHeight = a.scrollHeight + 'px';
+    q.addEventListener('click', ()=>{
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i=>{
+        i.classList.remove('open');
+        i.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // Contact form (client-side demo)
+  const form = document.getElementById('contactForm');
+  const formMsg = document.getElementById('formMsg');
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    formMsg.classList.add('show');
+    form.reset();
+    setTimeout(()=>formMsg.classList.remove('show'), 6000);
+  });
+</script>
+</body>
+</html>
