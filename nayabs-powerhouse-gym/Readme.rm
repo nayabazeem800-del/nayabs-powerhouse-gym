@@ -1,0 +1,18 @@
+# Nayab's Powerhouse Gym
+
+A fully responsive, multi-section website built for a fitness gym brand — designed to convert visitors into members with a bold, dark aesthetic and smooth interactive experience.
+
+## Features
+- Animated hero section with live-counting stats
+- Programs, trainers, and membership pricing sections
+- Scroll-triggered reveal animations (Intersection Observer)
+- Interactive testimonial carousel
+- FAQ accordion
+- Fully responsive layout (mobile, tablet, desktop)
+- Client-side contact form with validation
+
+## Built With
+- HTML5
+- CSS3 (Grid & Flexbox, custom animations)
+- Vanilla JavaScript (no frameworks)
+
